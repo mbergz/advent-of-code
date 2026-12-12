@@ -8,17 +8,19 @@ class Day02 : PuzzleRunner() {
         'v' to 6,
     )
 
+    /**
+     * (currentValue + x) mod 6 = nextValue
+     * x = (nextValue - currentValue) mod 6
+     */
     override fun part1(input: List<String>) {
         var currentValue = 1
         var result = 0
         input.first().toCharArray().forEach {
             val nextValue = waypointValues.getValue(it)
-            if (nextValue < currentValue) {
-                result += (6 - currentValue) + nextValue
-            } else if (nextValue > currentValue) {
-                result += nextValue - currentValue
+            result += if (nextValue == currentValue) {
+                6
             } else {
-                result += 6
+                (nextValue - currentValue).mod(6)
             }
             currentValue = nextValue
         }
