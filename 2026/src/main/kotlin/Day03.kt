@@ -3,12 +3,11 @@ class Day03 : PuzzleRunner() {
     data class SquareCoords(val square: Set<Coord>)
 
     override fun part1(input: List<String>) {
-        val inputCharArray = input.map(String::toCharArray)
-        val treeCoords = getTreeCoords(inputCharArray)
+        val treeCoords = getTreeCoords(input)
 
         val foundSquares = mutableSetOf<SquareCoords>()
         treeCoords.forEach {
-            for (i in 1..inputCharArray[0].size) {
+            for (i in 1..input[0].length) {
                 val rightCoord = Coord(it.x + i, it.y)
                 if (rightCoord !in treeCoords) {
                     continue
@@ -28,8 +27,7 @@ class Day03 : PuzzleRunner() {
     }
 
     override fun part2(input: List<String>) {
-        val inputCharArray = input.map(String::toCharArray)
-        val treeCoords = getTreeCoords(inputCharArray)
+        val treeCoords = getTreeCoords(input)
         val treeCoordsList = treeCoords.toList()
 
         val foundSquares = mutableSetOf<SquareCoords>()
@@ -57,9 +55,9 @@ class Day03 : PuzzleRunner() {
         println(foundSquares.size)
     }
 
-    private fun getTreeCoords(inputCharArray: List<CharArray>): Set<Coord> {
+    private fun getTreeCoords(input: List<String>): Set<Coord> {
         val treeCoords = mutableSetOf<Coord>()
-        for ((rowIndex, row) in inputCharArray.withIndex()) {
+        for ((rowIndex, row) in input.withIndex()) {
             for ((colIndex, col) in row.withIndex()) {
                 if (col == '#') {
                     treeCoords.add(Coord(colIndex, rowIndex))
