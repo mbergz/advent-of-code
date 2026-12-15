@@ -24,7 +24,6 @@ class Day03 : PuzzleRunner() {
                 foundSquares.add(SquareCoords(setOf(it, rightCoord, belowCoord, cornerCoord)))
             }
         }
-
         println(foundSquares.size)
     }
 
@@ -36,24 +35,22 @@ class Day03 : PuzzleRunner() {
         val foundSquares = mutableSetOf<SquareCoords>()
         for (i in treeCoordsList.indices) {
             for (j in i + 1 until treeCoordsList.size) {
-                val first = treeCoordsList[i]
-                val second = treeCoordsList[j]
+                val firstCorner = treeCoordsList[i]
+                val secondCorner = treeCoordsList[j]
 
-                if (second.x >= first.x) { // only check right side
-                    val deltaA = second.x - first.x
-                    val deltaB = second.y - first.y
+                if (secondCorner.x >= firstCorner.x) { // only check right side
+                    val deltaA = secondCorner.x - firstCorner.x
+                    val deltaB = secondCorner.y - firstCorner.y
 
-                    if (second.y >= first.y) { // below (or equal)
-                        val thirdCorner = Coord(second.x - deltaB, second.y + deltaA)
-                        if (thirdCorner !in treeCoords) {
-                            continue
-                        }
-                        val fourthCorner = Coord(thirdCorner.x - deltaA, thirdCorner.y - deltaB)
-                        if (fourthCorner !in treeCoords) {
-                            continue
-                        }
-                        foundSquares.add(SquareCoords(setOf(first, second, thirdCorner, fourthCorner)))
+                    val thirdCorner = Coord(secondCorner.x - deltaB, secondCorner.y + deltaA)
+                    if (thirdCorner !in treeCoords) {
+                        continue
                     }
+                    val fourthCorner = Coord(thirdCorner.x - deltaA, thirdCorner.y - deltaB)
+                    if (fourthCorner !in treeCoords) {
+                        continue
+                    }
+                    foundSquares.add(SquareCoords(setOf(firstCorner, secondCorner, thirdCorner, fourthCorner)))
                 }
             }
         }
