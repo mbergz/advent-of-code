@@ -1,7 +1,11 @@
 import kotlin.math.ceil
 
+typealias CharPositionMap = MutableMap<Char, MutableList<Int>>
+
 class Day04 : PuzzleRunner() {
-    val waypointValues = setOf(
+    val empty = '_'
+
+    val barcodeColors = setOf(
         'r',
         'o',
         'y',
@@ -15,12 +19,45 @@ class Day04 : PuzzleRunner() {
         println(result)
     }
 
+    override fun part2(input: List<String>) {
+        val posMap: CharPositionMap = mutableMapOf()
+        for ((index, char) in input.joinToString("").withIndex()) {
+            if (barcodeColors.contains(char)) {
+                posMap.getOrPut(char) { mutableListOf() }.add(index)
+            }
+        }
+        var idx = 6
+        while (true) {
+            if (checkIfMatchPart2(idx, posMap)) {
+                println(idx)
+                break
+            }
+            idx++
+        }
+    }
+
+    private fun checkIfMatchPart2(idx: Int, posMap: CharPositionMap): Boolean {
+        val testArr = Array<Char>(idx) { empty }
+
+        for (bc in barcodeColors) {
+            for (wpPos in posMap[bc]!!) {
+                val x = wpPos % idx
+                if (testArr[x] != empty && testArr[x] != bc) {
+                    return false
+                } else {
+                    testArr[x] = bc
+                }
+            }
+        }
+        return true
+    }
+
     private fun calculateMinInstructions(line: String): Int {
         var idx = 0
         val combinations = ArrayDeque<String>()
 
         if (line[0] == '?') {
-            waypointValues.forEach { wChar ->
+            barcodeColors.forEach { wChar ->
                 combinations.add(wChar.toString())
             }
         } else {
@@ -32,11 +69,11 @@ class Day04 : PuzzleRunner() {
             combinations.indices.forEach { _ ->
                 val next = combinations.removeFirst()
                 val test = next.repeat(ceil((line.length.toDouble() / next.length)).toInt())
-                if (checkIfMatch(line, test)) {
+                if (checkIfMatchPart1(line, test)) {
                     return next.length
                 }
                 if (line[idx] == '?') {
-                    waypointValues.forEach { wChar ->
+                    barcodeColors.forEach { wChar ->
                         combinations.add(next + wChar)
                     }
                 } else {
@@ -47,7 +84,7 @@ class Day04 : PuzzleRunner() {
         return 0
     }
 
-    private fun checkIfMatch(actual: String, test: String): Boolean {
+    private fun checkIfMatchPart1(actual: String, test: String): Boolean {
         for (i in actual.indices) {
             if (actual[i] == '?') continue
             if (actual[i] != test[i]) return false
